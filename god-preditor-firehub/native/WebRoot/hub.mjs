@@ -1,7 +1,7 @@
 export const PAGES=Object.freeze([
  {id:'original-v2',label:'V2',title:'GOD PREDITOR V2',url:'./sites/v2/index.html'},
  {id:'original-v3',label:'V3',title:'GOD PREDITOR V3',url:'./sites/v3/index.html'},
- {id:'premium2',label:'2×',title:'Premium 2× · Паук и огонь',url:'https://miuiproking.github.io/luckyjet-telegram-mini-app/god-preditor-premium2/premium2/?v=flame1'},
+ {id:'premium2',label:'2×',title:'Premium 2× · Паук и огонь',url:'./sites/premium2/index.html'},
  {id:'time-echo',label:'TIME',title:'Lucky Jet Time Echo',url:'https://miuiproking.github.io/MiuiProKing/luckyjet-time-echo/'},
  {id:'orb',label:'ORB',title:'GOD PREDITOR Lucky Jet Orb',url:'https://god-preditor-luckyjet-orb.miuipro1993.chatgpt.site/'},
  {id:'complete',label:'COMPLETE',title:'GOD PREDITOR Complete V2',url:'https://miuiproking.github.io/luckyjet-telegram-mini-app/god-preditor-pro-vip/complete-v2/'},

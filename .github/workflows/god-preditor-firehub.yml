@@ -28,9 +28,9 @@ jobs:
           mkdir -p release/Payload
           cp -R build/Build/Products/Release-iphoneos/GodPreditorFireHub.app release/Payload/
           cd release
-          ditto -c -k --keepParent Payload GOD_PREDITOR_FIRE_2.1.0_1.1.5_UNSIGNED.ipa
+          ditto -c -k --keepParent Payload GOD_PREDITOR_FIRE_2.1.1_1.1.6_UNSIGNED.ipa
       - uses: actions/upload-artifact@v4
         with:
           name: GOD-PREDITOR-FIRE-unsigned-IPA
-          path: release/GOD_PREDITOR_FIRE_2.1.0_1.1.5_UNSIGNED.ipa
+          path: release/GOD_PREDITOR_FIRE_2.1.1_1.1.6_UNSIGNED.ipa
           retention-days: 7

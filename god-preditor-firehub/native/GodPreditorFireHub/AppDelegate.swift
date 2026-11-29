@@ -41,9 +41,10 @@ final class HubController: UIViewController, WKNavigationDelegate, WKUIDelegate 
   webView.scrollView.contentInsetAdjustmentBehavior = .never
   webView.allowsBackForwardNavigationGestures = false
   view.addSubview(webView)
+  let safeArea = view.safeAreaLayoutGuide
   NSLayoutConstraint.activate([
-   webView.topAnchor.constraint(equalTo: view.topAnchor), webView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-   webView.leadingAnchor.constraint(equalTo: view.leadingAnchor),webView.trailingAnchor.constraint(equalTo: view.trailingAnchor)
+   webView.topAnchor.constraint(equalTo: safeArea.topAnchor), webView.bottomAnchor.constraint(equalTo: safeArea.bottomAnchor),
+   webView.leadingAnchor.constraint(equalTo: safeArea.leadingAnchor),webView.trailingAnchor.constraint(equalTo: safeArea.trailingAnchor)
   ])
   badge.translatesAutoresizingMaskIntoConstraints = false
   badge.contentMode = .scaleAspectFit
