@@ -1,0 +1,32 @@
+name: Build GOD PREDITOR FIRE IPA
+on:
+  push:
+    branches: [god-preditor-firehub-20261129]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: god-preditor-firehub-build
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-15-intel
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate retained original site bytes
+        run: python3 god-preditor-firehub/verify_resources.py
+      - name: Build iPhone application
+        run: |
+          xcodebuild -project god-preditor-firehub/native/GodPreditorFireHub.xcodeproj -scheme GodPreditorFireHub -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Package IPA
+        run: |
+          mkdir -p release/Payload
+          cp -R build/Build/Products/Release-iphoneos/GodPreditorFireHub.app release/Payload/
+          cd release
+          ditto -c -k --keepParent Payload GOD_PREDITOR_FIRE_2.1.0_1.1.5_UNSIGNED.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GOD-PREDITOR-FIRE-unsigned-IPA
+          path: release/GOD_PREDITOR_FIRE_2.1.0_1.1.5_UNSIGNED.ipa
+          retention-days: 7
