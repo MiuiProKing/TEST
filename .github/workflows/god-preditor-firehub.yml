@@ -16,6 +16,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Validate retained original site bytes
         run: python3 god-preditor-firehub/verify_resources.py
+      - name: Test local page transport
+        run: |
+          swiftc -swift-version 5 god-preditor-firehub/native/GodPreditorFireHub/LoopbackServer.swift god-preditor-firehub/LoopbackSmoke.swift -o /tmp/godpreditor-server-test
+          /tmp/godpreditor-server-test god-preditor-firehub/native/WebRoot
       - name: Build iPhone application
         run: |
           xcodebuild -project god-preditor-firehub/native/GodPreditorFireHub.xcodeproj -scheme GodPreditorFireHub -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
